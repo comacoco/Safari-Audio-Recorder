@@ -9,6 +9,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import tkinter as tk
@@ -18,7 +19,9 @@ from datetime import datetime
 
 APP_TITLE = "Safari Audio Recorder"
 WEBKIT_BUNDLE = "com.apple.WebKit.GPU"
+BUNDLE_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 CATAP_CANDIDATES = [
+    BUNDLE_ROOT / "bin" / "catap",
     Path.home() / "SafariRecorder" / ".venv314" / "bin" / "catap",
 ]
 catap_from_path = shutil.which("catap")
