@@ -1,0 +1,2 @@
+catap>=0.6.1
+imageio-ffmpeg>=0.6.0
