@@ -25,7 +25,7 @@ A small, unofficial macOS desktop recorder that captures audio produced by Safar
 
 ## Quick start from source
 
-The current build script expects the project folder to be `~/SafariRecorder` and the virtual environment to be named `.venv314`.
+The build script works from the repository folder and creates its own temporary build environment.
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/Safari-Audio-Recorder.git ~/SafariRecorder
@@ -40,20 +40,20 @@ If your Mac's `python3` is not Python 3.11+, install a suitable Python version f
 
 ## Build a clickable Mac app
 
-With the repository at `~/SafariRecorder` and `.venv314` created:
+From the repository folder:
 
 ```bash
 chmod +x Build_Safari_Audio_Recorder.command
 ./Build_Safari_Audio_Recorder.command
 ```
 
-The script installs PyInstaller and supporting packages, builds the app bundle, and copies it to:
+The script packages Catap as a bundled command-line audio engine, includes FFmpeg support, builds the app bundle, and copies it to:
 
 ```text
 ~/Applications/Safari Audio Recorder.app
 ```
 
-The app bundle is built locally for the Mac doing the build. This repository does not currently provide signed, notarized releases.
+Local builds target the Mac doing the build. GitHub Actions also creates a downloadable ZIP when manually run or when a version tag (such as `v1.0.0`) is pushed. Builds are currently unsigned and not notarized.
 
 ## macOS permission
 
@@ -78,8 +78,8 @@ Audio-object IDs can change when Safari restarts tabs or processes. If no source
 - Early beta; tested on a limited set of hardware and macOS versions.
 - It relies on Safari/WebKit's current audio-process naming and Catap's process listing output. Apple may change this.
 - If Safari creates a new audio process after the source list is refreshed, refresh and select the new active source before recording.
-- MP3 conversion requires FFmpeg support supplied by `imageio-ffmpeg`.
-- The app currently builds locally with PyInstaller; it is not yet code-signed or notarized for frictionless distribution.
+- Catap and FFmpeg are bundled into the packaged app; source runs still require the dependencies in `requirements.txt`.
+- GitHub Actions builds an unsigned macOS app ZIP; it is not yet code-signed or notarized for frictionless distribution.
 - No automatic update mechanism.
 
 ## Privacy
