@@ -8,6 +8,8 @@ A lightweight macOS app that records **audio from Safari only** — without reco
 ![Status](https://img.shields.io/badge/status-beta-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+![Safari Audio Recorder app screenshot](Safari-Audio-Recorder-screenshot.png)
+
 ## Download
 
 **[Download the latest version](https://github.com/comacoco/Safari-Audio-Recorder/releases/latest)**
